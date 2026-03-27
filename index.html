@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typewriter 演讲展示工具</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>Typewriter 演讲展示工具</h1>
+      <p>粘贴演讲稿，逐字/逐句播放，并同步显示当前段落总结要点。</p>
+    </header>
+
+    <section class="editor-card">
+      <label for="scriptInput">演讲稿输入</label>
+      <textarea id="scriptInput" placeholder="在这里粘贴演讲稿，使用空行分段。"></textarea>
+      <div class="control-row">
+        <button id="loadBtn" class="primary">加载文稿</button>
+        <button id="playBtn">开始播放</button>
+        <button id="pauseBtn">暂停</button>
+        <button id="resetBtn">重播</button>
+      </div>
+      <div class="control-row compact">
+        <label for="modeSelect">播放模式</label>
+        <select id="modeSelect">
+          <option value="char">逐字</option>
+          <option value="sentence">逐句</option>
+        </select>
+        <label for="speedRange">播放速度</label>
+        <input id="speedRange" type="range" min="20" max="220" value="80" />
+        <span id="speedLabel">80 ms</span>
+      </div>
+    </section>
+
+    <section class="stage">
+      <article class="panel speech">
+        <h2>演讲展示</h2>
+        <div id="speechOutput" class="output"></div>
+      </article>
+      <aside class="panel summary">
+        <h2>当前段落总结</h2>
+        <p id="progressText" class="progress">未开始</p>
+        <ul id="summaryList"></ul>
+      </aside>
+    </section>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
